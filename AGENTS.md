@@ -53,14 +53,15 @@ Full details are in `DEPLOYMENT.md`.
 
 ## Development environments
 
-For plain-language preview/start/stop/cleanup requests, use this repository's
+To start, restart, stop, or get the preview URL, use this repository's
 `.agents/skills/dev-app/SKILL.md`. It is project-scoped on both the Mac and VPS.
 
 Development and CI use a worktree-local Python 3.12 environment with uv. Docker
 is reserved for production images and deployment. No production credentials are
 needed for setup or the tests.
 
-From a clean retained checkout, create one environment for a task:
+Run previews in the checkout or worktree already open for the task. To manually
+create a separate managed environment, start from a clean retained checkout:
 
 ```bash
 make worktree-create NAME=example-task
@@ -87,7 +88,7 @@ Use `make dev-status` for the URL and `make dev-stop` to stop only this worktree
 `make dev-clean` also removes the development log. Use only the recorded named
 Playwright session; close it when finished and never use `close-all`.
 
-When the user says they are finished with a named environment, close its named
+For requested removal of a managed worktree, close its named
 browser session and, from a retained checkout, run:
 
 ```bash
